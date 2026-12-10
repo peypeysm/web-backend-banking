@@ -1,14 +1,18 @@
 //មុខងារ៖ សម្រាប់ទំនាក់ទំនងជាមួយ Database។
 package com.spring.banking.repository;
 
-//Use can change to use like this too
-//public class AccountRepository{}
-
-import com.spring.banking.entity.Account;
 import org.springframework.data.jpa.repository.JpaRepository;
+import com.spring.banking.dto.AccountResponse;
+import com.spring.banking.entity.Account;
 
-public interface AccountRepository
-        extends JpaRepository<Account, Integer> {
+import java.util.Optional;
+
+public interface AccountRepository extends JpaRepository<Account, Integer> {
+
+    Optional<Account> findById(Integer id);
+
+
+
 
 
 }

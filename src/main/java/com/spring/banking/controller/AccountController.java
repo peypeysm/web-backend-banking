@@ -1,13 +1,12 @@
-//មុខងារ៖ ទទួល HTTP Request ពី Browser។
 package com.spring.banking.controller;
 
+import org.springframework.web.bind.annotation.*;
+import com.spring.banking.dto.AccountRequest;
+import com.spring.banking.dto.AccountResponse;
 import com.spring.banking.entity.Account;
 import com.spring.banking.service.AccountService;
-import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.*;
-
-
 import java.util.List;
+
 
 @RestController
 @RequestMapping("/api/accounts")
@@ -20,19 +19,29 @@ public class AccountController {
     }
 
     @PostMapping
-    public Account crateAccount(@RequestBody Account account){
-        return accountService.saveAccount(account);
+    public AccountResponse createAccount(@RequestBody AccountRequest accountRequest) {
+        return accountService.saveAccount(accountRequest);
     }
 
     @GetMapping
-    public List<Account> getAll(){
+    public List<AccountResponse> getAll() {
         return accountService.getAll();
     }
 
     @GetMapping("/{id}")
-    public Account getAccountById(@PathVariable Integer id) {
+    public AccountResponse findById(@PathVariable Integer id) {
         return accountService.getAccountById(id);
     }
 
+    @PutMapping("/{id}")
+    public AccountResponse updatedAccount(@PathVariable Integer id, @RequestBody AccountRequest account){
+        return accountService.updatedAccount(id, account);
+    }
+
+    @DeleteMapping("/{id}")
+    public String deletedAccount(@PathVariable Integer id){
+        accountService.deletedAccount(id);
+        return "Deleted success";
+    }
 
 }

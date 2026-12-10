@@ -1,8 +1,10 @@
 //មុខងារ៖ សម្រាប់ទទួលទិន្នន័យពី Client។
 package com.spring.banking.dto;
 
-public class AccountRequest {
+import java.math.BigDecimal;
 
-    private String accountName;
-    private double balance;
+public record AccountRequest(
+        String accountName,
+        BigDecimal balance
+) {
 }
