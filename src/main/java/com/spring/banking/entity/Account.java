@@ -25,4 +25,6 @@ public class Account {
     private String accountName;
     private BigDecimal balance;
 
+    public static class Customer {
+    }
 }
