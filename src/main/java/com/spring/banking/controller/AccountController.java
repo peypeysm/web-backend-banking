@@ -1,5 +1,6 @@
 package com.spring.banking.controller;
 
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 import com.spring.banking.dto.AccountRequest;
 import com.spring.banking.dto.AccountResponse;
@@ -19,7 +20,7 @@ public class AccountController {
     }
 
     @PostMapping
-    public AccountResponse createAccount(@RequestBody AccountRequest accountRequest) {
+    public AccountResponse createAccount(@Valid @RequestBody AccountRequest accountRequest) {
         return accountService.saveAccount(accountRequest);
     }
 
